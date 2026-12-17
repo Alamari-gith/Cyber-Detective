@@ -1,157 +1,126 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cyber Detective: منصة تدريبية لتحليل الأدلة الرقمية واتخاذ القرارات الأمنية.">
+<title>Cyber Detective | مركز التحقيقات</title>
+<style>
+:root{--navy:#14283e;--blue:#245b8f;--teal:#087d76;--muted:#5b6d7c;--border:#dae3eb;--bg:#f2f5f8;--paper:#fff;--ink:#183047;--soft:#eaf4f2;--shadow:0 4px 16px #14283e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.65;font-size:16px}button{font:inherit;cursor:pointer}button:disabled{cursor:default}button:focus-visible{outline:3px solid #e5a138;outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}header{background:var(--navy);color:white;padding:17px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:bold;color:white;text-decoration:none;font-size:20px}.brand-mark{background:#bcece6;color:#183047;border-radius:6px;padding:5px 9px;font-size:13px;letter-spacing:.5px}.nav-button{background:transparent;color:#fff;border:1px solid #ffffff65;border-radius:6px;padding:7px 15px}.intro{padding:34px 0 20px}.intro h1{font-size:clamp(25px,4vw,38px);margin:0 0 8px;line-height:1.4}.intro p{margin:0;color:var(--muted);max-width:720px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 30px}.stat{border:1px solid var(--border);background:var(--paper);border-radius:8px;padding:16px 19px;box-shadow:var(--shadow)}.stat span{font-size:14px;color:var(--muted)}.stat strong{display:block;font-size:22px;color:var(--navy);margin-top:2px;overflow-wrap:anywhere}.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:13px}.section-heading h2{font-size:22px;margin:0}.section-heading span{color:var(--muted);font-size:14px}.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{display:flex;flex-direction:column;gap:13px;background:var(--paper);border:1px solid var(--border);border-radius:9px;padding:19px;box-shadow:var(--shadow)}.card:hover{border-color:#91b5b1}.card-top{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.topic{font-size:12px;font-weight:bold;color:var(--blue)}.difficulty{padding:3px 10px;border-radius:4px;background:#eaf4f2;color:#09685f;font-size:12px;font-weight:bold}.difficulty.hard{background:#fff0db;color:#82500b}.card h3{font-size:20px;line-height:1.3;margin:0;text-align:left}.card p{margin:0;color:var(--muted);font-size:14px;flex:1}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.card-bottom small{color:var(--muted)}.btn{background:var(--teal);color:#fff;border:1px solid transparent;border-radius:6px;padding:10px 18px;font-weight:bold;line-height:1.5}.btn:hover:not(:disabled){background:#06655f}.btn.secondary{background:#fff;border-color:var(--border);color:var(--navy)}.btn.secondary:hover:not(:disabled){background:#eaf0f5}.workspace-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 18px}.workspace-top h1{font-size:clamp(23px,3vw,31px);margin:8px 0 0}.progress-info{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:14px}.progress-track{height:7px;background:#dce6ed;border-radius:8px;overflow:hidden;margin:8px 0 22px}.progress-fill{height:100%;background:var(--teal);transition:width .2s}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:9px;box-shadow:var(--shadow);padding:22px;min-width:0}.panel h2{font-size:20px;margin:0 0 12px}.panel h3{margin:0 0 12px;font-size:19px}.panel p{color:var(--muted);margin:0 0 16px}.evidence{background:#edf2f6;border:1px solid var(--border);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:14px;font:13px/1.9 Consolas,monospace;color:#1e3d56}.evidence-note{font-size:12px!important;margin:10px 0 0!important;color:var(--muted)!important}.option{display:block;text-align:right;width:100%;background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:6px;padding:13px 15px;margin-top:10px;line-height:1.6}.option:hover:not(:disabled){border-color:var(--teal);background:#f3faf9}.option.correct{border-color:#198165;background:#e7f6ee}.option.wrong{border-color:#bf3e44;background:#fff0f0}.feedback{padding:12px 14px;margin:17px 0;border-radius:6px;border-right:4px solid #198165;background:#e7f6ee;color:#164e3c;line-height:1.8}.feedback.bad{background:#fff2e5;border-color:#b56d18;color:#744107}.result{max-width:660px;margin:30px auto;padding:36px;text-align:center}.result .result-score{font-size:56px;line-height:1.2;font-weight:bold;color:var(--teal);margin:18px 0}.result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;margin-top:36px;padding:20px 0}footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.text-btn{background:none;border:none;color:var(--blue);text-decoration:underline;padding:0;font-size:12px}.attempt-note{color:var(--muted);font-size:13px;margin-top:10px}
+@media(max-width:800px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}.intro{padding-top:25px}.panel{padding:17px}}
+@media(max-width:560px){.wrap{width:calc(100% - 28px)}.brand{font-size:16px}.brand-mark{font-size:11px;padding:4px 6px}.nav-button{font-size:12px;padding:6px 10px}.stats{gap:7px}.stat{padding:11px 8px}.stat span{font-size:11px}.stat strong{font-size:16px}.case-grid{grid-template-columns:1fr}.section-heading{align-items:start}.section-heading span{font-size:12px}.result{padding:24px}.card h3{font-size:20px}}
 
-    <title>Cyber Detective</title>
-    <link rel="stylesheet" href="style.css">
+/* Account portal and light cyber theme */
+:root{--navy:#15334b;--blue:#376e9c;--teal:#087d76;--muted:#526879;--border:#d8e6ed;--bg:#f3f7f9;--shadow:0 5px 24px #163c4d0a}
+header{background:#fff;color:var(--navy);border-bottom:1px solid var(--border)}.brand{color:var(--navy)}.brand-mark{background:#d9f4ee;color:#08766b}.nav-button{color:var(--navy);border:1px solid var(--border);background:#fff}.nav-button:hover{background:#edf7f5}.nav-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.account-name{color:var(--muted);font-size:13px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.auth-shell{min-height:calc(100vh - 160px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:48px;padding:36px 0}.auth-story{border:1px solid #c9e6e4;border-radius:16px;background:linear-gradient(147deg,#e1f5ef,#eaf3fb 75%);padding:42px;position:relative;overflow:hidden}.auth-story h1{font-size:clamp(30px,4vw,47px);line-height:1.35;margin:20px 0 12px;letter-spacing:-.5px;color:var(--navy)}.auth-story p{font-size:16px;color:#3e697a;margin:0 0 25px}.signal{display:grid;gap:10px;max-width:470px}.signal-item{background:#ffffffbb;border:1px solid #cfe3e5;padding:12px 15px;border-radius:8px;display:flex;align-items:center;gap:12px;font-size:14px;color:#244c5e}.signal-icon{display:grid;place-items:center;font-weight:bold;border-radius:6px;background:#d8f0ec;color:#087d76;width:35px;height:35px;flex-shrink:0}.auth-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:30px;box-shadow:var(--shadow);width:100%;max-width:460px;margin:0 auto}.auth-card h2{font-size:26px;margin:0 0 7px}.auth-card>p{font-size:14px;margin:0 0 22px;color:var(--muted)}.auth-card label{display:block;font-weight:bold;font-size:13px;margin-top:14px;margin-bottom:6px}.auth-card input{width:100%;border:1px solid #cbdbe4;border-radius:7px;padding:12px 13px;background:#fbfdfe;font:inherit;color:var(--ink)}.auth-card input:focus{outline:2px solid #8dc9c4;border-color:var(--teal);outline-offset:1px}.auth-submit{margin-top:18px;width:100%;text-align:center}.auth-submit:disabled{opacity:.6}.switch-link{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;margin-top:19px;color:var(--muted)}.auth-link{background:transparent;border:none;padding:3px 0;color:var(--teal);font-weight:bold;text-decoration:underline}.auth-status{margin:15px 0 0;border-radius:6px;background:#e9f4f1;padding:11px;color:#135f52;font-size:13px;line-height:1.8}.auth-status.error{background:#fff0f0;color:#8d3338}.privacy{font-size:12px;line-height:1.8;color:var(--muted);margin:15px 0 0}.password-tools{display:flex;justify-content:flex-end;margin-top:6px}.case-card{border-top:2px solid #8bbdb6}.card-top .topic{color:#227f78}.case-grid .card:nth-child(3n+2){border-top-color:#9ebed7}.case-grid .card:nth-child(3n+3){border-top-color:#b3a9d0}.init-status{min-height:50vh;display:grid;place-items:center;text-align:center;color:var(--muted)}.intro h1 span{color:var(--teal)}
+@media(max-width:820px){.auth-shell{grid-template-columns:1fr;gap:18px;padding:24px 0;min-height:auto}.auth-story{padding:23px}.auth-card{max-width:none}.signal{grid-template-columns:repeat(3,1fr);max-width:none}.signal-item{padding:9px;line-height:1.45;flex-direction:column;text-align:center;font-size:12px}.account-name{display:none}}
+@media(max-width:560px){.auth-story h1{font-size:27px;margin:10px 0}.auth-story p{font-size:14px;margin-bottom:12px}.auth-card{padding:21px}.signal-item{font-size:11px}.nav-actions{gap:5px}.nav-button{padding:6px 9px}.nav-actions .nav-button{font-size:11px}}
+</style>
 </head>
-
 <body>
-
-    <main id="auth-page" class="auth-layout">
-
-        <section class="brand-panel">
-
-            <div class="logo" dir="ltr">
-                <span class="logo-icon">CD</span>
-                Cyber Detective
-            </div>
-
-            <div class="brand-content">
-
-                <span class="eyebrow">
-                    CYBERSECURITY INVESTIGATION
-                </span>
-
-                <h1 dir="ltr">
-                    Every threat<br>
-                    leaves a <span>trace.</span>
-                </h1>
-
-                <p>
-                    حلّل الأدلة الرقمية، اكتشف التهديدات،
-                    وطوّر مهاراتك كمحقق سيبراني.
-                </p>
-
-                <div class="features">
-                    <span>تحقيقات رقمية</span>
-                    <span>تحليل الأدلة</span>
-                    <span>تحديات أمنية</span>
-                </div>
-
-            </div>
-
-            <footer>Cyber Detective © 2026</footer>
-
-        </section>
-
-        <section class="form-panel">
-
-            <div class="form-container">
-
-                <span class="eyebrow">DETECTIVE PORTAL</span>
-
-                <h2 id="form-title">مرحبًا بك من جديد</h2>
-
-                <p id="form-description">
-                    سجل دخولك لبدء التحقيقات السيبرانية.
-                </p>
-
-                <form id="auth-form">
-
-                    <div id="name-group" hidden>
-
-                        <label for="full-name">الاسم الكامل</label>
-
-                        <input
-                            id="full-name"
-                            type="text"
-                            autocomplete="name"
-                            maxlength="80"
-                            placeholder="اكتب اسمك">
-
-                    </div>
-
-                    <label for="email">البريد الإلكتروني</label>
-
-                    <input
-                        id="email"
-                        type="email"
-                        autocomplete="email"
-                        placeholder="name@example.com"
-                        dir="ltr"
-                        required>
-
-                    <label for="password">كلمة المرور</label>
-
-                    <input
-                        id="password"
-                        type="password"
-                        autocomplete="current-password"
-                        placeholder="••••••••"
-                        required>
-
-                    <button id="submit-btn" type="submit">
-                        تسجيل الدخول
-                    </button>
-
-                    <p id="message" role="status"></p>
-
-                </form>
-
-                <div class="switch">
-                    <span id="switch-text">ليس لديك حساب؟</span>
-
-                    <button id="switch-btn" type="button">
-                        إنشاء حساب
-                    </button>
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <main id="dashboard" hidden>
-
-        <header class="dashboard-header">
-
-            <div class="logo" dir="ltr">
-                <span class="logo-icon">CD</span>
-                Cyber Detective
-            </div>
-
-            <button id="logout-btn">تسجيل الخروج</button>
-
-        </header>
-
-        <section class="welcome">
-
-            <span class="eyebrow">INVESTIGATION CENTER</span>
-
-            <h1>أهلًا، <span id="detective-name"></span></h1>
-
-            <p>تم تسجيل دخولك بنجاح.</p>
-
-            <div class="agent-card">
-                <span>الرتبة الحالية</span>
-                <h2>Rookie Detective</h2>
-                <p>محقق مبتدئ</p>
-            </div>
-
-        </section>
-
-    </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<header><div class="wrap"><a class="brand" href="#home" dir="ltr" id="brand"><span class="brand-mark">CD</span> Cyber Detective</a><div class="nav-actions" id="nav-actions" hidden><span class="account-name" id="account-name"></span><button class="nav-button" id="home-btn">القضايا</button><button class="nav-button" id="logout-btn">تسجيل الخروج</button></div></div></header>
+<main class="wrap" id="app"><div class="init-status" role="status">جاري الاتصال...</div></main>
+<footer><div class="wrap"><span>Cyber Detective • محاكاة تعليمية ببيانات افتراضية.</span><span>نتائج التدريب محفوظة في المتصفح. <button class="text-btn" id="reset-btn" hidden>مسح التقدم</button></span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="script.js"></script>
-<script src="cases.js"></script>
-
+<script>
+'use strict';
+const cases = [
+{id:'mail',title:'The Phantom Email',topic:'تحليل البريد',level:'متوسط',brief:'حلّل ترويسة رسالة مالية وميّز بين توثيق النطاق والثقة في المرسل.',evidence:`From: payroll@novacorp-support.example\nReply-To: verify@external.example\nSubject: Salary account update\nSPF: PASS\nDKIM: PASS (novacorp-support.example)\n\nKnown HR domain: novacorp.example\nMessage: Verify your bank details today.`,questions:[
+['ما أهم تعارض في الأدلة؟',['نتائج SPF وDKIM ناجحة','النطاق الموقّع مختلف عن نطاق الموارد البشرية الرسمي','الرسالة وصلت خلال يوم عمل'],1,'نجاح التحقق لنطاق مختلف لا يثبت هوية الجهة التي يدعيها المرسل.'],
+['ماذا يعني نجاح SPF وDKIM في هذا السياق؟',['أن التحقق نجح للنطاق المذكور، وليس بالضرورة أن الطلب شرعي','أن بيانات الحساب البنكي المطلوبة آمنة','أن نطاق Reply-To هو النطاق الرسمي'],0,'هذه الفحوص تساعد في توثيق البريد، لكنها لا تتحقق من صحة طلب مالي أو هوية شركة أخرى.'],
+['ما أفضل طريقة للتحقق من طلب تعديل البيانات؟',['الرد على الرسالة وطلب مزيد من التفاصيل','الاعتماد على اسم المرسل الظاهر','الاتصال بالموارد البشرية عبر وسيلة معروفة مستقلّة عن الرسالة'],2,'التحقق عبر قناة رسمية معروفة يحد من خطر الاعتماد على المعلومات الاحتيالية.']]},
+{id:'network',title:'The Silent Intruder',topic:'تحليل سجلات الشبكة',level:'صعب',brief:'اربط أحداث المصادقة والنشاط اللاحق لتحدد ما يحتاج إلى تحقيق.',evidence:`AUTH LOG\n09:12 | 203.0.113.18 | FAIL | user_a\n09:13 | 203.0.113.18 | FAIL | user_b\n09:14 | 203.0.113.18 | FAIL | user_c\n09:15 | 203.0.113.18 | SUCCESS | user_b\n09:17 | user_b | New device registered\n\nKnown devices for user_b: laptop-07\nRegistered new device: unknown-29`,questions:[
+['أي استنتاج تدعمه الأدلة بشكل أفضل؟',['خلل في كلمة مرور مستخدم واحد فقط','عطل عام في الخادم سبّب جميع الأحداث','اشتباه في محاولات دخول متعددة أعقبها دخول غير معتاد لحساب'],2,'ترابط المحاولات من مصدر واحد مع نجاح دخول وتسجيل جهاز غير معروف يستدعي التحقيق.'],
+['ما الدليل الإضافي الأكثر فائدة للتحقق من دخول user_b؟',['سجلات الجهاز والجلسة وتأكيد صاحب الحساب للنشاط','عدد الحسابات الموجودة في قاعدة البيانات فقط','عنوان الصفحة الرئيسية للتطبيق'],0,'مقارنة الجلسة والجهاز مع النشاط المتوقع وإفادة صاحب الحساب تساعد في تقييم التفويض.'],
+['ما الإجراء الأنسب مبدئيًا؟',['حظر كل مستخدمي الشبكة دون تحقيق','عزل الجلسة المشبوهة والتحقق من الحساب وحفظ السجلات','حذف سجلات الفشل لتسهيل متابعة الأحداث'],1,'الاحتواء الموجه وحفظ الأدلة أفضل من تعطيل الخدمة عشوائيًا أو فقدان السجلات.']]},
+{id:'footprint',title:'Digital Footprint',topic:'الخصوصية والهوية',level:'متوسط',brief:'استنتج مخاطر ربط المعلومات العامة التي تبدو غير حساسة منفردة.',evidence:`PUBLIC PROFILE\nFull name: Available\nJob role: Finance assistant\nOffice email: Available\nBirthday: Available\nPet name: Available\n\nACCOUNT RECOVERY\nSecurity question: Name of your first pet\nMFA: Enabled`,questions:[
+['ما الذي يجعل البيانات المنشورة خطرًا هنا؟',['وجود البريد وحده يعني اختراق الحساب','اسم الحيوان الأليف قد يرتبط بسؤال استرداد الحساب','تفعيل المصادقة الثنائية يزيد ظهور المعلومات'],1,'قد تتقاطع البيانات العامة مع وسائل استرداد الحساب أو تساعد في إعداد احتيال موجّه.'],
+['أي تعديل يعالج السبب بصورة مباشرة؟',['إخفاء صورة الحساب فقط','تغيير وظيفة المستخدم المكتوبة دون تعديل الأمان','استبدال أسلوب الاسترداد القابل للتخمين وتقليل نشر البيانات'],2,'ينبغي معالجة آلية الاسترداد نفسها وتقليل البيانات التي يسهل ربطها بها.'],
+['هل تعني المصادقة الثنائية أن البيانات العامة غير مهمة؟',['لا؛ فهي تقلل بعض المخاطر لكنها لا تلغي الاحتيال أو ضعف الاسترداد','نعم، الحساب لا يمكن استهدافه بعد تفعيلها','نعم، إذا كان البريد الإلكتروني معروفًا للجمهور'],0,'المصادقة الثنائية طبقة دفاعية، وليست ضمانًا مطلقًا ضد جميع أنواع الاحتيال.']]},
+{id:'file',title:'The Hidden Threat',topic:'تحليل الملفات',level:'صعب',brief:'اقرأ تقرير الملف وافصل بين مظهره ونوعه وبين مؤشرات الخطر.',evidence:`FILE INSPECTION\nDisplayed name: Invoice.pdf\nActual name: Invoice.pdf.exe\nDetected type: Windows executable\nPublisher signature: Not verified\nMail attachment: Unexpected\nSecurity action: Quarantined`,questions:[
+['أي معلومة تحدد طبيعة الملف بأقوى صورة؟',['الاسم الظاهر Invoice.pdf','نوع الملف المكتشف وامتداده الأخير','موضوع الرسالة التي جاء معها'],1,'التقرير يحدد الملف باعتباره ملفًا تنفيذيًا، بينما الاسم الظاهر قد يكون مضللًا.'],
+['هل غياب توقيع موثّق وحده يكفي لإثبات وجود برمجية ضارة؟',['نعم، كل ملف غير موقّع ضار','نعم، إذا وصل عبر البريد','لا؛ هو مؤشر يجب تقييمه مع نتائج الفحص والسياق'],2,'غياب التوقيع ليس إثباتًا قاطعًا، لكن اجتماع مؤشرات متعددة يبرر التحفظ والتحقيق.'],
+['ما الإجراء التالي الأكثر أمانًا؟',['الإبقاء على العزل والتحقق من المصدر وفحص الملف بطريقة مأمونة','إطلاق الملف من العزل لتأكيد نوعه','اعتبار الملف آمنًا إذا كان اسمه مألوفًا'],0,'عدم تشغيل الملف المجهول والتحقق المنضبط يحمي البيئة ويحافظ على الأدلة.']]},
+{id:'identity',title:'Identity Theft',topic:'أمن الحسابات',level:'صعب',brief:'قيّم سلسلة أحداث حساب وقرر ماذا تفعل عندما يتداخل التنبيه مع دخول ناجح.',evidence:`ACCOUNT ACTIVITY\n18:01 | Sign-in from new device\n18:02 | MFA request denied\n18:03 | MFA request denied\n18:04 | MFA request approved\n18:08 | Recovery email changed\n\nAccount owner: denies initiating these events.`,questions:[
+['ما أقوى سبب لرفع مستوى الحادث؟',['تغيير بريد الاسترداد بعد نشاط دخول غير معترف به','مجرد ظهور طلب تحقق واحد','وجود حساب بريد استرداد أصلًا'],0,'تغيير وسيلة الاسترداد عقب دخول مشبوه قد يهدد قدرة المالك على استعادة حسابه.'],
+['ما الذي تدل عليه الموافقة على MFA وحدها؟',['أن صاحب الحساب أكد جميع الأحداث التالية','أن تحدي التحقق نجح، دون أن يثبت موافقة المالك على النشاط','أن الجهاز الجديد كان مسجلًا سابقًا'],1,'نجاح التحقق لا يكفي عند إنكار المالك، ويجب مراجعة السياق وسلامة الحساب.'],
+['أي استجابة تقلل الأثر مع استمرار التحقيق؟',['تعطيل التنبيهات فقط','انتظار حادث آخر دون اتخاذ إجراء','إلغاء الجلسات المشبوهة وتأمين وسائل الاسترداد والتحقق من المالك'],2,'تأمين الجلسات ووسائل الاسترداد يحد من استمرار الوصول غير المصرح به.']]},
+{id:'incident',title:'Incident Response',topic:'الاستجابة للحوادث',level:'متقدم',brief:'رتّب أولويات الاستجابة لبلاغ يجمع تغيّر الملفات وتنبيهات أمنية ونسخًا احتياطية.',evidence:`INCIDENT REPORT\nAsset: Workstation-04\nFile changes: Abnormally high\nExtensions: Unexpected changes\nSecurity alert: Active\nShared folder: Connected\nBackup: Latest verified copy yesterday\n\nEmployee reports unreadable documents.`,questions:[
+['ما الأولوية قبل البدء في استرجاع البيانات؟',['حذف جميع الملفات المتأثرة مباشرة','عزل الجهاز المشتبه به وتقييم نطاق الحادث مع حفظ الأدلة','استعادة أحدث نسخة على الجهاز نفسه فورًا'],1,'الاحتواء وتقييم النطاق يقللان خطر استمرار الضرر، مع إتاحة تحليل الحادث.'],
+['أي عامل يحدد إمكانية استعادة النسخة الاحتياطية بأمان؟',['اسم الموظف الذي أنشأ الملفات',' عدد الملفات فقط','سلامة النسخة واحتواء سبب الحادث وتجهيز بيئة استعادة آمنة'],2,'لا يكفي وجود نسخة احتياطية؛ يلزم التحقق من سلامتها ومعالجة سبب الحادث.'],
+['بعد الاستعادة، ماذا ينبغي توثيقه؟',['الأحداث والأثر وإجراءات الاستجابة والدروس المستفادة','عدد الأجهزة الجديدة فقط','ملفات العمل المستعادة دون سجلات الحادث'],0,'التوثيق يساعد في فهم نطاق الحادث وتحسين الوقاية والاستجابة مستقبلًا.']]}
+];
+let key=null;
+const app=document.getElementById('app');
+const nav=document.getElementById('nav-actions');
+const resetButton=document.getElementById('reset-btn');
+let scores={},active=null,index=0,earned=0,answered=false;
+let currentUser=null, api=null, authMode='login', recoveryMode=false, busy=false, ready=false;
+function loadScores(){scores={};if(!key)return;try{const raw=JSON.parse(localStorage.getItem(key)||'{}')||{};for(const c of cases){if([0,10,20,30].includes(raw[c.id]))scores[c.id]=raw[c.id];}}catch{}}
+function save(){if(!key)return;try{localStorage.setItem(key,JSON.stringify(scores));}catch{}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function goHome(){if(!currentUser||recoveryMode){if(ready&&!busy&&!recoveryMode)renderAuth('login');return;}active=null;const done=Object.keys(scores).length,total=Object.values(scores).reduce((a,b)=>a+b,0),rank=total>=150?'محقق متقدم':total>=80?'محقق رقمي':'محقق مبتدئ';app.innerHTML=`<section class="intro"><h1>مرحبًا، <span>${esc(currentUser.user_metadata?.full_name||'أيها المحقق')}</span></h1><p>اختر قضية، اقرأ الأدلة المتاحة، ثم استنتج الإجابة الأنسب. لكل قضية ثلاثة أسئلة، وتحصل على 10 نقاط لكل إجابة صحيحة.</p></section><section class="stats" aria-label="تقدم التدريب"><div class="stat"><span>القضايا المكتملة</span><strong>${done} / ${cases.length}</strong></div><div class="stat"><span>إجمالي أفضل النتائج</span><strong>${total} / ${cases.length*30}</strong></div><div class="stat"><span>الرتبة</span><strong>${rank}</strong></div></section><div class="section-heading"><h2>ملفات التحقيق</h2><span>6 قضايا · 18 سؤالًا</span></div><section class="case-grid">${cases.map(c=>`<article class="card"><div class="card-top"><span class="topic">${esc(c.topic)}</span><span class="difficulty ${c.level==='متوسط'?'':'hard'}">${esc(c.level)}</span></div><h3 dir="ltr">${esc(c.title)}</h3><p>${esc(c.brief)}</p><div class="card-bottom"><small>${scores[c.id]===undefined?'لم تبدأ بعد':`أفضل نتيجة: ${scores[c.id]} / 30`}</small><button class="btn" data-case="${c.id}">${scores[c.id]===undefined?'ابدأ التحقيق':'أعد التحقيق'}</button></div></article>`).join('')}</section>`;app.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>start(b.dataset.case));window.scrollTo(0,0);}
+function start(id){if(!currentUser||recoveryMode)return;active=cases.find(c=>c.id===id);if(!active)return;index=0;earned=0;renderQuestion();window.scrollTo(0,0);}
+function renderQuestion(){answered=false;const [question,options]=active.questions[index];app.innerHTML=`<div class="workspace-top"><div><span class="topic">${esc(active.topic)}</span><h1 dir="ltr">${esc(active.title)}</h1></div><button class="btn secondary" id="back">العودة للقضايا</button></div><div class="progress-info"><span>السؤال ${index+1} من ${active.questions.length}</span><span>النقاط: <b id="current-score">${earned}</b></span></div><div class="progress-track"><div class="progress-fill" style="width:${(index+1)/active.questions.length*100}%"></div></div><div class="workspace"><section class="panel"><h2>الأدلة الرقمية</h2><p>${esc(active.brief)}</p><pre dir="ltr" class="evidence">${esc(active.evidence)}</pre><p class="evidence-note">سجل افتراضي لأغراض التدريب.</p></section><section class="panel"><h3>${esc(question)}</h3><div id="options">${options.map((o,i)=>`<button class="option" data-answer="${i}">${esc(o)}</button>`).join('')}</div><div class="feedback" id="feedback" role="status" hidden></div><button class="btn" id="next" hidden>${index===active.questions.length-1?'عرض النتيجة':'السؤال التالي'}</button></section></div>`;document.getElementById('back').onclick=goHome;app.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>answer(Number(b.dataset.answer)));document.getElementById('next').onclick=()=>{if(!answered)return;index++;if(index<active.questions.length)renderQuestion();else finish();window.scrollTo(0,0);};}
+function answer(i){if(answered)return;answered=true;const q=active.questions[index],correct=q[2],buttons=app.querySelectorAll('[data-answer]');buttons.forEach(b=>b.disabled=true);buttons[correct].classList.add('correct');if(i===correct)earned+=10;else buttons[i].classList.add('wrong');document.getElementById('current-score').textContent=earned;const feedback=document.getElementById('feedback');feedback.textContent=(i===correct?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+q[3];feedback.hidden=false;feedback.classList.toggle('bad',i!==correct);document.getElementById('next').hidden=false;}
+function finish(){if(!currentUser||!active||recoveryMode)return;scores[active.id]=Math.max(scores[active.id]||0,earned);save();const title=active.title,id=active.id;app.innerHTML=`<section class="panel result"><span class="topic">اكتمل التحقيق</span><h2 dir="ltr">${esc(title)}</h2><div class="result-score">${earned} / 30</div><p>${earned===30?'أحسنت! جميع استنتاجاتك صحيحة.':'راجع الأدلة والتعليقات ثم جرّب القضية مجددًا.'}</p><p class="attempt-note">أفضل نتيجة لهذه القضية: ${scores[id]} / 30</p><div class="result-actions"><button class="btn" id="all-cases">باقي القضايا</button><button class="btn secondary" id="retry">إعادة التحقيق</button></div></section>`;document.getElementById('all-cases').onclick=goHome;document.getElementById('retry').onclick=()=>start(id);}
+// Real account registration and login through the existing Supabase project.
+function authMessage(text,error=false){const el=document.getElementById('auth-status');if(el){el.textContent=text;el.hidden=!text;el.classList.toggle('error',error);}}
+function updateNavigation(){const signed=Boolean(currentUser)&&!recoveryMode;nav.hidden=!signed;resetButton.hidden=!signed;document.getElementById('account-name').textContent=signed?(currentUser.user_metadata?.full_name||'Detective'):'';}
+function renderAuth(mode='login',notice=''){
+ authMode=mode;updateNavigation();
+ const signup=mode==='signup', reset=mode==='reset', recover=mode==='recover';
+ const title=signup?'إنشاء حساب جديد':reset?'استعادة كلمة المرور':recover?'تعيين كلمة مرور جديدة':'تسجيل الدخول';
+ const description=signup?'أنشئ حسابك وابدأ التحقيقات الرقمية.':reset?'أدخل بريد الحساب لإرسال رابط الاستعادة.':recover?'اختر كلمة مرور جديدة لحسابك.':'استخدم حسابك للوصول إلى القضايا والنتائج.';
+ app.innerHTML=`<div class="auth-shell"><section class="auth-story"><span class="topic">Cybersecurity Investigation</span><h1>هل تستطيع<br>كشف التهديد؟</h1><p>حلّل الأدلة الرقمية واكتشف التهديدات واتخذ القرارات الأمنية الصحيحة.</p><div class="signal"><div class="signal-item"><span class="signal-icon">06</span>قضايا رقمية</div><div class="signal-item"><span class="signal-icon">18</span>سؤالًا تحليليًا</div><div class="signal-item"><span class="signal-icon">180</span>نقطة تدريبية</div></div></section><section class="auth-card"><h2>${title}</h2><p>${description}</p><form id="auth-form">${signup?'<label for="full-name">الاسم الكامل</label><input id="full-name" autocomplete="name" type="text" maxlength="80" required placeholder="اسمك الكامل">':''}${!recover?'<label for="email">البريد الإلكتروني</label><input id="email" dir="ltr" autocomplete="email" type="email" placeholder="name@example.com" required>':''}${!reset?`<label for="password">${recover?'كلمة المرور الجديدة':'كلمة المرور'}</label><input id="password" type="password" autocomplete="${signup||recover?'new-password':'current-password'}" ${signup||recover?'minlength="8"':''} required placeholder="••••••••">`:''}${mode==='login'?'<div class="password-tools"><button type="button" class="auth-link" id="forgot-btn">نسيت كلمة المرور؟</button></div>':''}<button class="btn auth-submit" type="submit" id="submit-btn">${signup?'إنشاء حساب':reset?'إرسال الرابط':recover?'حفظ كلمة المرور':'تسجيل الدخول'}</button><p id="auth-status" class="auth-status" role="status" hidden></p></form>${!recover?`<div class="switch-link"><span>${signup?'لديك حساب بالفعل؟':reset?'تذكرت كلمة المرور؟':'ليس لديك حساب؟'}</span><button type="button" class="auth-link" id="switch-btn">${mode==='login'?'إنشاء حساب':'تسجيل الدخول'}</button></div>`:''}<p class="privacy">بيانات الحساب تُستخدم لتسجيل الدخول وإدارة الحسابات. نتائج القضايا محفوظة في متصفحك.</p></section></div>`;
+ if(notice)authMessage(notice);
+ const toggle=document.getElementById('switch-btn');if(toggle)toggle.onclick=()=>{if(!busy)renderAuth(mode==='login'?'signup':'login');};
+ const forgot=document.getElementById('forgot-btn');if(forgot)forgot.onclick=()=>{if(!busy)renderAuth('reset');};
+ document.getElementById('auth-form').onsubmit=submitAuth;
+}
+function readableError(err){const code=err?.code||'';if(code==='invalid_credentials')return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';if(code==='email_not_confirmed')return 'أكد بريدك الإلكتروني أولًا، ثم سجل الدخول.';if(code==='over_email_send_rate_limit')return 'تم تجاوز حد إرسال الرسائل. حاول لاحقًا.';if(code==='email_address_not_authorized')return 'لم يتم تفعيل إرسال الرسائل العامة بعد. تواصل مع إدارة المنصة.';if(code==='weak_password')return 'اختر كلمة مرور أقوى.';return err?.message||'تعذر الاتصال. حاول مرة أخرى.';}
+function redirectUrl(){return 'https://alamari-gith.github.io/Cyber-Detective/';}
+async function submitAuth(event){
+ event.preventDefault();if(busy||!api)return;const mode=authMode,btn=document.getElementById('submit-btn');
+ const email=document.getElementById('email')?.value.trim()||'',password=document.getElementById('password')?.value||'',name=document.getElementById('full-name')?.value.trim()||'';
+ if(mode==='signup'&&!name){authMessage('يرجى كتابة الاسم الكامل.',true);return;}
+ busy=true;btn.disabled=true;authMessage('جاري الاتصال...');
+ try{
+  if(mode==='signup'){
+   const {data,error}=await api.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:redirectUrl()}});if(error)throw error;
+   if(data.session){activateUser(data.session.user);}else{renderAuth('login','إذا تم التسجيل بنجاح، ستصلك رسالة لتأكيد البريد. تحقق من صندوق الوارد ثم سجل الدخول.');}
+  }else if(mode==='reset'){
+   const {error}=await api.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl()});if(error)throw error;authMessage('إذا كان البريد مسجلًا ومؤهلًا للإرسال، ستصلك رسالة الاستعادة.');
+  }else if(mode==='recover'){
+   const {data,error}=await api.auth.updateUser({password});if(error)throw error;recoveryMode=false;activateUser(data.user);
+  }else{
+   const {data,error}=await api.auth.signInWithPassword({email,password});if(error)throw error;if(data.session)activateUser(data.session.user);
+  }
+ }catch(err){authMessage(readableError(err),true);}finally{busy=false;const currentBtn=document.getElementById('submit-btn');if(currentBtn)currentBtn.disabled=false;}
+}
+function activateUser(user){if(!user)return;const changed=currentUser?.id!==user.id;currentUser=user;recoveryMode=false;updateNavigation();if(changed||!app.querySelector('.intro')&&!app.querySelector('.workspace')&&!app.querySelector('.result')){key='cyber-detective-account-v1:'+user.id;loadScores();goHome();}}
+function signedOut(){currentUser=null;key=null;scores={};active=null;recoveryMode=false;updateNavigation();renderAuth('login');}
+function initialize(){
+ try{
+  if(typeof SUPABASE_URL!=='string'||typeof SUPABASE_KEY!=='string'||!window.supabase)throw new Error('لم يتم تحميل ملف الاتصال config.js أو مكتبة Supabase.');
+  if(SUPABASE_KEY.startsWith('sb_secret_'))throw new Error('استخدم مفتاح Publishable العام فقط.');
+  api=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  api.auth.onAuthStateChange((event,session)=>{
+   ready=true;
+   if(event==='PASSWORD_RECOVERY'){currentUser=null;key=null;scores={};active=null;recoveryMode=true;renderAuth('recover');return;}
+   if(event==='SIGNED_OUT'){signedOut();return;}
+   if(recoveryMode)return;
+   if(session?.user){activateUser(session.user);}else if(!busy){signedOut();}
+  });
+ }catch(err){ready=true;app.innerHTML='<div class="init-status"><section class="panel"><h2>تعذر الاتصال بالمنصة</h2><p id="init-error"></p><button class="btn" id="reload-btn">إعادة المحاولة</button></section></div>';document.getElementById('init-error').textContent=err.message;document.getElementById('reload-btn').onclick=()=>location.reload();}
+}
+document.getElementById('home-btn').onclick=goHome;
+document.getElementById('brand').onclick=e=>{e.preventDefault();if(currentUser)goHome();};
+document.getElementById('logout-btn').onclick=async()=>{if(!api||busy)return;const button=document.getElementById('logout-btn');button.disabled=true;try{const {error}=await api.auth.signOut();if(error)throw error;signedOut();}catch(err){alert(readableError(err));}finally{button.disabled=false;}};
+resetButton.onclick=()=>{if(currentUser&&confirm('هل تريد مسح نتائج التدريب المحفوظة في هذا المتصفح؟')){scores={};save();goHome();}};
+initialize();
+</script>
 </body>
 </html>
