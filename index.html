@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Detective</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main id="auth-page" class="auth-layout">
+
+        <section class="brand-panel">
+
+            <div class="logo" dir="ltr">
+                <span class="logo-icon">CD</span>
+                Cyber Detective
+            </div>
+
+            <div class="brand-content">
+
+                <span class="eyebrow">
+                    CYBERSECURITY INVESTIGATION
+                </span>
+
+                <h1 dir="ltr">
+                    Every threat<br>
+                    leaves a <span>trace.</span>
+                </h1>
+
+                <p>
+                    حلّل الأدلة الرقمية، اكتشف التهديدات،
+                    وطوّر مهاراتك كمحقق سيبراني.
+                </p>
+
+                <div class="features">
+                    <span>تحقيقات رقمية</span>
+                    <span>تحليل الأدلة</span>
+                    <span>تحديات أمنية</span>
+                </div>
+
+            </div>
+
+            <footer>Cyber Detective © 2026</footer>
+
+        </section>
+
+        <section class="form-panel">
+
+            <div class="form-container">
+
+                <span class="eyebrow">DETECTIVE PORTAL</span>
+
+                <h2 id="form-title">مرحبًا بك من جديد</h2>
+
+                <p id="form-description">
+                    سجل دخولك لبدء التحقيقات السيبرانية.
+                </p>
+
+                <form id="auth-form">
+
+                    <div id="name-group" hidden>
+
+                        <label for="full-name">الاسم الكامل</label>
+
+                        <input
+                            id="full-name"
+                            type="text"
+                            autocomplete="name"
+                            maxlength="80"
+                            placeholder="اكتب اسمك">
+
+                    </div>
+
+                    <label for="email">البريد الإلكتروني</label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="name@example.com"
+                        dir="ltr"
+                        required>
+
+                    <label for="password">كلمة المرور</label>
+
+                    <input
+                        id="password"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="••••••••"
+                        required>
+
+                    <button id="submit-btn" type="submit">
+                        تسجيل الدخول
+                    </button>
+
+                    <p id="message" role="status"></p>
+
+                </form>
+
+                <div class="switch">
+                    <span id="switch-text">ليس لديك حساب؟</span>
+
+                    <button id="switch-btn" type="button">
+                        إنشاء حساب
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <main id="dashboard" hidden>
+
+        <header class="dashboard-header">
+
+            <div class="logo" dir="ltr">
+                <span class="logo-icon">CD</span>
+                Cyber Detective
+            </div>
+
+            <button id="logout-btn">تسجيل الخروج</button>
+
+        </header>
+
+        <section class="welcome">
+
+            <span class="eyebrow">INVESTIGATION CENTER</span>
+
+            <h1>أهلًا، <span id="detective-name"></span></h1>
+
+            <p>تم تسجيل دخولك بنجاح.</p>
+
+            <div class="agent-card">
+                <span>الرتبة الحالية</span>
+                <h2>Rookie Detective</h2>
+                <p>محقق مبتدئ</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,275 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #090e19;
+    --panel: #111a2b;
+    --accent: #36d4c8;
+    --text: #f0f5ff;
+    --muted: #94a3b8;
+    --border: #263449;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+.brand-panel {
+    padding: 50px;
+    background:
+        radial-gradient(
+            circle at 25% 65%,
+            #163e47,
+            transparent 55%
+        ),
+        #101829;
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    background: var(--accent);
+    color: #090e19;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.brand-content {
+    padding: 50px 0;
+}
+
+.brand-content h1 {
+    font-size: clamp(40px, 5vw, 78px);
+    line-height: 1.15;
+    text-align: left;
+    margin: 25px 0;
+}
+
+.brand-content h1 span {
+    color: var(--accent);
+}
+
+.brand-content p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 2;
+}
+
+.features {
+    margin-top: 35px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.features span {
+    padding: 10px 15px;
+    border: 1px solid #34505a;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.form-container h2 {
+    font-size: 30px;
+    margin: 18px 0 12px;
+}
+
+#form-description {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    background: #111a2b;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px #36d4c820;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#submit-btn {
+    width: 100%;
+    background: var(--accent);
+    color: #090e19;
+    border: none;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#submit-btn:hover {
+    background: #6ce9df;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.switch {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#switch-btn {
+    color: var(--accent);
+    background: transparent;
+    border: none;
+    font-size: 14px;
+}
+
+#message {
+    margin-top: 15px;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 6%;
+    border-bottom: 1px solid var(--border);
+}
+
+#logout-btn {
+    background: #192437;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+.welcome {
+    padding: 60px 6%;
+}
+
+.welcome h1 {
+    margin: 20px 0;
+    font-size: 38px;
+}
+
+.welcome p {
+    color: var(--muted);
+}
+
+.agent-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    margin-top: 30px;
+    max-width: 450px;
+}
+
+.agent-card h2 {
+    color: var(--accent);
+    margin: 15px 0;
+}
+
+@media (max-width: 800px) {
+
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel {
+        padding: 25px;
+        border-left: none;
+    }
+
+    .brand-content {
+        padding: 30px 0;
+    }
+
+    .form-panel {
+        padding: 40px 25px;
+    }
+}
